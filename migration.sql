@@ -68,7 +68,7 @@ CREATE TYPE public.user_role AS ENUM (
 
 --
 -- Name: users; Type: TABLE; Schema: public; Owner: -
---
+--a
 
 CREATE TABLE public.users (
     id uuid NOT NULL,
