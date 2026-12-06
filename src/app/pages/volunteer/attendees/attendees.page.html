@@ -24,7 +24,7 @@
       <div class="section"><h2>Attendees</h2></div>
       @for (a of attendees(); track a.registration_id) {
         <div class="card">
-          <div class="row between">
+          <div class="row between attendee-header">
             <div>
               <h3 style="font:800 15px Manrope;margin:0 0 5px">{{ a.first_name }} {{ a.last_name }}</h3>
               <p class="small">{{ a.payment_status }}</p>
@@ -35,15 +35,15 @@
                   [class.red]="a.attendee_status === 'cancelled'">
               {{ statusLabel(a.attendee_status) }}
             </span>
-            @if (a.attendee_status === 'not_checked_in') {
-            <div class="row mt2 attendee-btn-group" style="gap: 8px;">
+          </div>
+          @if (a.attendee_status === 'not_checked_in') {
+            <div class="row mt2 attendee-btn-group">
               <button class="btn success grow" [disabled]="processingId() === a.registration_id" (click)="checkInNow(a)">
                 {{ processingId() === a.registration_id ? 'Checking in…' : 'Check in' }}
               </button>
               <button class="btn outline mark-cancel" (click)="markNoShow(a)">Mark as Cancelled</button>
             </div>
-            }
-          </div>
+          }
           
   
         </div>
