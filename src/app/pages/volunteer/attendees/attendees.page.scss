@@ -2,9 +2,22 @@
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .pill.red { background: #fbe4e4; color: var(--red); }
 
+.attendee-header {
+    align-items: center;
+    gap: 12px;
+}
+
+.attendee-btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
 .mark-cancel {
-    flex: none; 
-    white-space: nowrap; 
+    flex: 1 1 auto;
+    white-space: nowrap;
 }
 
 @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
