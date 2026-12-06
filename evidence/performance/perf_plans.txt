@@ -1,0 +1,111 @@
+=== Alumnity SQL Performance Plans (2026-12-06T13:27:53.675860+00:00) ===
+
+--- Q-01: Attendee list for one event (event_id = 57) ---
+SQL: SELECT r.id, r.qr_token, u.first_name, u.last_name, r.attendee_status, r.payment_status, r.checked_in_at FROM public.registrations r JOIN public.users u ON u.id = r.user_id WHERE r.event_id = 57
+Before median: 5.457 ms | After median: 2.769 ms | Improvement: 49.3%
+
+[BEFORE PLAN]
+Hash Join (actual time=2.719..5.425 rows=200 loops=1)
+  Hash Cond: (u.id = r.user_id)
+  Buffers: shared hit=653
+  ->  Seq Scan on users u (actual time=0.004..1.385 rows=12005 loops=1)
+        Buffers: shared hit=311
+  ->  Hash (actual time=2.641..2.642 rows=200 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 25kB
+        Buffers: shared hit=342
+        ->  Seq Scan on registrations r (actual time=0.009..2.593 rows=200 loops=1)
+              Filter: (event_id = 57)
+              Rows Removed by Filter: 26440
+              Buffers: shared hit=342
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.351 ms
+Execution Time: 5.464 ms
+
+[AFTER PLAN]
+Hash Join (actual time=0.164..2.684 rows=200 loops=1)
+  Hash Cond: (u.id = r.user_id)
+  Buffers: shared hit=316
+  ->  Seq Scan on users u (actual time=0.002..1.218 rows=12005 loops=1)
+        Buffers: shared hit=311
+  ->  Hash (actual time=0.097..0.098 rows=200 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 25kB
+        Buffers: shared hit=5
+        ->  Bitmap Heap Scan on registrations r (actual time=0.015..0.052 rows=200 loops=1)
+              Recheck Cond: (event_id = 57)
+              Heap Blocks: exact=3
+              Buffers: shared hit=5
+              ->  Bitmap Index Scan on registrations_event_status_idx (actual time=0.009..0.009 rows=200 loops=1)
+                    Index Cond: (event_id = 57)
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.225 ms
+Execution Time: 2.714 ms
+
+--- Q-02: My Tickets: one alumni member's registrations, newest first ---
+SQL: SELECT * FROM public.registrations WHERE user_id = 'ca20996b-e248-d807-5f0a-21a6bb54c333' ORDER BY created_at DESC
+Before median: 2.669 ms | After median: 0.028 ms | Improvement: 99.0%
+
+[BEFORE PLAN]
+Sort (actual time=2.478..2.479 rows=4 loops=1)
+  Sort Key: created_at DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=342
+  ->  Seq Scan on registrations (actual time=0.010..2.472 rows=4 loops=1)
+        Filter: (user_id = 'ca20996b-e248-d807-5f0a-21a6bb54c333'::uuid)
+        Rows Removed by Filter: 26636
+        Buffers: shared hit=342
+Planning Time: 0.072 ms
+Execution Time: 2.491 ms
+
+[AFTER PLAN]
+Sort (actual time=0.015..0.015 rows=4 loops=1)
+  Sort Key: created_at DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=6
+  ->  Bitmap Heap Scan on registrations (actual time=0.008..0.012 rows=4 loops=1)
+        Recheck Cond: (user_id = 'ca20996b-e248-d807-5f0a-21a6bb54c333'::uuid)
+        Heap Blocks: exact=4
+        Buffers: shared hit=6
+        ->  Bitmap Index Scan on registrations_user_created_idx (actual time=0.006..0.006 rows=4 loops=1)
+              Index Cond: (user_id = 'ca20996b-e248-d807-5f0a-21a6bb54c333'::uuid)
+              Buffers: shared hit=2
+Planning Time: 0.053 ms
+Execution Time: 0.028 ms
+
+--- Q-03: Check-in history for one event (event_id = 57) ---
+SQL: SELECT * FROM public.check_in_log WHERE event_id = 57
+Before median: 1.878 ms | After median: 0.051 ms | Improvement: 97.3%
+
+[BEFORE PLAN]
+Seq Scan on check_in_log (actual time=0.023..2.287 rows=185 loops=1)
+  Filter: (event_id = 57)
+  Rows Removed by Filter: 17942
+  Buffers: shared hit=242
+Planning Time: 0.167 ms
+Execution Time: 2.323 ms
+
+[AFTER PLAN]
+Bitmap Heap Scan on check_in_log (actual time=0.013..0.032 rows=185 loops=1)
+  Recheck Cond: (event_id = 57)
+  Heap Blocks: exact=4
+  Buffers: shared hit=6
+  ->  Bitmap Index Scan on check_in_log_event_idx (actual time=0.009..0.009 rows=185 loops=1)
+        Index Cond: (event_id = 57)
+        Buffers: shared hit=2
+Planning Time: 0.045 ms
+Execution Time: 0.051 ms
+
+--- E-PERF-04: search_users plan (trigram index not used) ---
+Execution Time: 1.079 ms
+Limit (actual time=0.024..1.052 rows=25 loops=1)
+  Buffers: shared hit=142
+  ->  Seq Scan on users (actual time=0.021..1.047 rows=25 loops=1)
+        Filter: ((first_name ~~* '%santos%'::text) OR (last_name ~~* '%santos%'::text) OR (email ~~* '%santos%'::text))
+        Rows Removed by Filter: 368
+        Buffers: shared hit=142
+Planning:
+  Buffers: shared hit=34
+Planning Time: 0.578 ms
+Execution Time: 1.079 ms

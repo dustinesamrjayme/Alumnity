@@ -1,0 +1,69 @@
+{
+  "run_at_utc": "2026-12-06T13:32:33.725824+00:00",
+  "run1_seconds": 1.286,
+  "checks": [
+    {
+      "id": "ETL-01",
+      "rule": "Row counts equal",
+      "source": [
+        120,
+        12005,
+        26640
+      ],
+      "warehouse": [
+        120,
+        12005,
+        26640
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ETL-02",
+      "rule": "Paid non-cancelled revenue equals SUM(fact.amount)",
+      "source": 3156650.0,
+      "warehouse": 3156650.0,
+      "status": "PASS"
+    },
+    {
+      "id": "ETL-03",
+      "rule": "Zero duplicates, nulls, or orphan dates",
+      "dups": 0,
+      "nulls": 0,
+      "orphans": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "ETL-04",
+      "rule": "Repeat run idempotent",
+      "run1": {
+        "count": 26640,
+        "md5": "0db28cc4534d1e4117d1dc80860b3491"
+      },
+      "run2": {
+        "count": 26640,
+        "md5": "0db28cc4534d1e4117d1dc80860b3491"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ETL-05",
+      "rule": "Changes (3 inserts + 1 cancel) reflected",
+      "source": {
+        "rows": 26643,
+        "cancelled": 3977
+      },
+      "warehouse": {
+        "rows": 26643,
+        "cancelled": 3977
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ETL-06",
+      "rule": "Live analytics_trend revenue equals get_registration_trend revenue (DEF-03)",
+      "live_revenue": 4103300.0,
+      "warehouse_revenue": 3156650.0,
+      "status": "FAIL"
+    }
+  ]
+}

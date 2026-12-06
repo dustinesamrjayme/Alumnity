@@ -1,0 +1,50 @@
+{
+  "run_at_utc": "2026-12-06T13:32:38.934819+00:00",
+  "TC-DIST-01": {
+    "registration_id": 405,
+    "sync_a_response": [
+      {
+        "result": "accepted",
+        "client_id": "faa27a32-caab-4f58-b498-bc1aacbe60b1"
+      }
+    ],
+    "sync_b_response": [
+      {
+        "result": "accepted",
+        "client_id": "68cb43f5-78eb-44e7-bd6b-24d18f2a7e13"
+      }
+    ],
+    "replay_a_response": [
+      {
+        "result": "duplicate",
+        "client_id": "faa27a32-caab-4f58-b498-bc1aacbe60b1"
+      }
+    ],
+    "final_checked_in_at": "2026-12-06T02:00:00+00:00",
+    "final_payment_status": "paid",
+    "check_in_log_rows": [
+      {
+        "device_id": "phone-A",
+        "result": "duplicate"
+      },
+      {
+        "device_id": "phone-B",
+        "result": "accepted"
+      }
+    ],
+    "payment_audit_rows": 1,
+    "status": "PASS"
+  },
+  "TC-DIST-02": {
+    "event_id": 121,
+    "clients": 60,
+    "capacity": 50,
+    "succeeded": 50,
+    "rejected_full": 10,
+    "db_rows_inserted": 50,
+    "median_ms": 283.24,
+    "p95_ms": 391.7,
+    "wall_seconds": 0.419,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "run_at_utc": "2026-12-06T13:27:57.723867+00:00",
+  "tests": [
+    {
+      "test_id": "TC-FR-01",
+      "requirement": "FR-01",
+      "actual": "role=alumni, department=CEIT, batch=2024",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-FR-02",
+      "requirement": "FR-02",
+      "actual": "new_user=alumni, admin=admin",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-FR-11",
+      "requirement": "FR-11",
+      "actual": "100 cancelled of 100; status=closed",
+      "status": "PASS"
+    }
+  ]
+}

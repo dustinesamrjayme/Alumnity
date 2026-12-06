@@ -93,7 +93,7 @@ ion-content.login-content {
 }
 
 .login-panel .sub {
-  font-size: 14x  px;
+  font-size: 14px;
   margin-bottom: 20px;
 }
 
@@ -150,5 +150,30 @@ ion-content.login-content {
     color: var(--muted);
     cursor: pointer;
     z-index: 10;
+  }
+}
+
+/* Desktop layout: centered card instead of full-width stretched panel */
+@media (min-width: 768px) {
+  .login-screen {
+    justify-content: center;
+    align-items: center;
+    padding: 48px 24px;
+  }
+
+  .login-brand {
+    min-height: auto;
+    padding: 0 0 28px;
+  }
+
+  .login-panel {
+    width: 100%;
+    max-width: 440px;
+    flex: 0 0 auto;
+    min-height: auto;
+    margin-top: 0;
+    border-radius: 24px;
+    padding: 36px 32px 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
   }
 }

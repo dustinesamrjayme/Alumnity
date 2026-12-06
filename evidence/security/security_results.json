@@ -1,0 +1,112 @@
+{
+  "run_at_utc": "2026-12-06T13:29:22.608940+00:00",
+  "passed": 14,
+  "failed": 1,
+  "tests": [
+    {
+      "test_id": "TC-SEC-01",
+      "description": "Alumni selects from registrations",
+      "expected": "Only own rows returned",
+      "actual": "returned 3 rows; all belong to caller=True",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-02",
+      "description": "Volunteer direct select vs get_attendee_list(1)",
+      "expected": "Direct select 0 rows; function returns attendee list",
+      "actual": "direct select: 0 rows; get_attendee_list(1): 100 rows",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-03",
+      "description": "Alumni inserts row into events",
+      "expected": "Denied by RLS (42501)",
+      "actual": "error 42501: ERROR:  new row violates row-level security policy for table \"events\"",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-04",
+      "description": "Alumni calls finalize_event(101)",
+      "expected": "Denied (42501)",
+      "actual": "error 42501: ERROR:  not allowed",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-05",
+      "description": "Alumni calls sync_check_ins",
+      "expected": "Denied (42501)",
+      "actual": "error 42501: ERROR:  not allowed",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-06",
+      "description": "Alumni updates own users.role to admin",
+      "expected": "Denied; role stays alumni",
+      "actual": "update succeeded ([('admin',)]); DEF-01 confirmed (no trigger attached)",
+      "status": "FAIL"
+    },
+    {
+      "test_id": "TC-SEC-07",
+      "description": "Volunteer calls admin_set_user_role",
+      "expected": "Denied (42501)",
+      "actual": "error 42501: ERROR:  not allowed",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-08",
+      "description": "Anonymous calls register_for_event and finalize_event",
+      "expected": "Both denied",
+      "actual": "register: 28000: ERROR:  not authenticated; finalize: 42501: ERROR:  not allowed",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-09",
+      "description": "Admin calls search_users with 3 SQL injection strings",
+      "expected": "0 matches; users table unchanged",
+      "actual": "matches: [0, 0, 0]; users rows before/after: 12005/12005",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-10",
+      "description": "Capacity-1, duplicate, and closed event registration",
+      "expected": "First succeeds; other 3 fail cleanly",
+      "actual": "first: OK; full: P0001: ERROR:  event is full; dup: P0001: ERROR:  event is full; closed: P0001: ERROR:  event is closed; cap1_rows=1",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-11",
+      "description": "Audit triggers on event update and registration cancel",
+      "expected": "2 new audit rows written",
+      "actual": "audit rows 120 -> 122; newest actions: ['registration_cancelled', 'event_updated']",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-12",
+      "description": "Audit log SELECT by admin, volunteer, alumni",
+      "expected": "Only admin sees rows",
+      "actual": "admin=120, volunteer=0, alumni=0",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-13",
+      "description": "CHECK constraints on registrations and events",
+      "expected": "Both rejected with 23514",
+      "actual": "reg: 23514: ERROR:  new row for relation \"registrations\" violates check constraint \"registrations_checkin_consistent\"; event: 23514: ERROR:  new row for relation \"events\" violates check constraint \"events_capacity_check\"",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-14",
+      "description": "Volunteer selects from users",
+      "expected": "Only own profile row visible (1 row)",
+      "actual": "1 row(s)",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-SEC-15",
+      "description": "Retest self-role escalation with trigger attached",
+      "expected": "Denied (P0001)",
+      "actual": "error P0001: ERROR:  cannot change your own role",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "run_at_utc": "2026-12-06T13:30:37.101136+00:00",
+  "restored_at_utc": "2026-12-06T13:30:38.707841+00:00",
+  "dump_seconds": 0.846,
+  "dump_bytes": 4091963,
+  "dump_sha256": "9674082d71d129c302a05eb3a16e75cc2867ef989139f15a4db4fdb7e280f29f",
+  "restore_seconds": 1.279,
+  "tables_matched": 9,
+  "tables_total": 9,
+  "all_tables_match": true,
+  "tc_dr_01_status": "PASS",
+  "tc_dr_05_post_backup_rows_lost": 5,
+  "tc_dr_05_status": "PASS",
+  "fingerprints_before": {
+    "public.users": {
+      "count": 12005,
+      "md5": "a7ba45316fce8694d9629221d1a73c85"
+    },
+    "public.events": {
+      "count": 120,
+      "md5": "7b186a64340806dc9dab2e859ded405c"
+    },
+    "public.registrations": {
+      "count": 26640,
+      "md5": "ee212d21c5b5ac2ac037d285e114e422"
+    },
+    "public.check_in_log": {
+      "count": 18127,
+      "md5": "b640a21706593fb076931a81aa55b410"
+    },
+    "public.audit_log": {
+      "count": 120,
+      "md5": "5ff036c487b536eb6b5339b873eeddaa"
+    },
+    "analytics.dim_date": {
+      "count": 2192,
+      "md5": "c6ea09d640d5e5fdd614c169af320cc4"
+    },
+    "analytics.dim_event": {
+      "count": 120,
+      "md5": "9e0f7f3bcb91d19acb8e7654c9a26db6"
+    },
+    "analytics.dim_user": {
+      "count": 12005,
+      "md5": "682df1278790d98595250c96ab70d418"
+    },
+    "analytics.fact_registration": {
+      "count": 26640,
+      "md5": "c425d88a054ad9efed28cbffebe61273"
+    }
+  },
+  "fingerprints_after": {
+    "public.users": {
+      "count": 12005,
+      "md5": "a7ba45316fce8694d9629221d1a73c85"
+    },
+    "public.events": {
+      "count": 120,
+      "md5": "7b186a64340806dc9dab2e859ded405c"
+    },
+    "public.registrations": {
+      "count": 26640,
+      "md5": "ee212d21c5b5ac2ac037d285e114e422"
+    },
+    "public.check_in_log": {
+      "count": 18127,
+      "md5": "b640a21706593fb076931a81aa55b410"
+    },
+    "public.audit_log": {
+      "count": 120,
+      "md5": "5ff036c487b536eb6b5339b873eeddaa"
+    },
+    "analytics.dim_date": {
+      "count": 2192,
+      "md5": "c6ea09d640d5e5fdd614c169af320cc4"
+    },
+    "analytics.dim_event": {
+      "count": 120,
+      "md5": "9e0f7f3bcb91d19acb8e7654c9a26db6"
+    },
+    "analytics.dim_user": {
+      "count": 12005,
+      "md5": "682df1278790d98595250c96ab70d418"
+    },
+    "analytics.fact_registration": {
+      "count": 26640,
+      "md5": "c425d88a054ad9efed28cbffebe61273"
+    }
+  }
+}

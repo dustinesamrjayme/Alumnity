@@ -1,0 +1,48 @@
+=== Alumnity Security Test Run (2026-12-06T13:29:22.387648+00:00) ===
+[PASS] TC-SEC-01: Alumni selects from registrations
+  Expected: Only own rows returned
+  Actual:   returned 3 rows; all belong to caller=True
+[PASS] TC-SEC-02: Volunteer direct select vs get_attendee_list(1)
+  Expected: Direct select 0 rows; function returns attendee list
+  Actual:   direct select: 0 rows; get_attendee_list(1): 100 rows
+[PASS] TC-SEC-03: Alumni inserts row into events
+  Expected: Denied by RLS (42501)
+  Actual:   error 42501: ERROR:  new row violates row-level security policy for table "events"
+[PASS] TC-SEC-04: Alumni calls finalize_event(101)
+  Expected: Denied (42501)
+  Actual:   error 42501: ERROR:  not allowed
+[PASS] TC-SEC-05: Alumni calls sync_check_ins
+  Expected: Denied (42501)
+  Actual:   error 42501: ERROR:  not allowed
+[FAIL] TC-SEC-06: Alumni updates own users.role to admin
+  Expected: Denied; role stays alumni
+  Actual:   update succeeded ([('admin',)]); DEF-01 confirmed (no trigger attached)
+[PASS] TC-SEC-07: Volunteer calls admin_set_user_role
+  Expected: Denied (42501)
+  Actual:   error 42501: ERROR:  not allowed
+[PASS] TC-SEC-08: Anonymous calls register_for_event and finalize_event
+  Expected: Both denied
+  Actual:   register: 28000: ERROR:  not authenticated; finalize: 42501: ERROR:  not allowed
+[PASS] TC-SEC-09: Admin calls search_users with 3 SQL injection strings
+  Expected: 0 matches; users table unchanged
+  Actual:   matches: [0, 0, 0]; users rows before/after: 12005/12005
+[PASS] TC-SEC-10: Capacity-1, duplicate, and closed event registration
+  Expected: First succeeds; other 3 fail cleanly
+  Actual:   first: OK; full: P0001: ERROR:  event is full; dup: P0001: ERROR:  event is full; closed: P0001: ERROR:  event is closed; cap1_rows=1
+[PASS] TC-SEC-11: Audit triggers on event update and registration cancel
+  Expected: 2 new audit rows written
+  Actual:   audit rows 120 -> 122; newest actions: ['registration_cancelled', 'event_updated']
+[PASS] TC-SEC-12: Audit log SELECT by admin, volunteer, alumni
+  Expected: Only admin sees rows
+  Actual:   admin=120, volunteer=0, alumni=0
+[PASS] TC-SEC-13: CHECK constraints on registrations and events
+  Expected: Both rejected with 23514
+  Actual:   reg: 23514: ERROR:  new row for relation "registrations" violates check constraint "registrations_checkin_consistent"; event: 23514: ERROR:  new row for relation "events" violates check constraint "events_capacity_check"
+[PASS] TC-SEC-14: Volunteer selects from users
+  Expected: Only own profile row visible (1 row)
+  Actual:   1 row(s)
+[PASS] TC-SEC-15: Retest self-role escalation with trigger attached
+  Expected: Denied (P0001)
+  Actual:   error P0001: ERROR:  cannot change your own role
+
+SUMMARY: 14 PASS, 1 FAIL

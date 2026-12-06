@@ -1,0 +1,7 @@
+=== Alumnity Recovery Test (2026-12-06T13:30:34.418039+00:00) ===
+Pre-backup registrations count: 26640
+pg_dump completed in 0.846s (4091963 bytes, sha256=9674082d71d129c302a05eb3a16e75cc2867ef989139f15a4db4fdb7e280f29f)
+Simulated 5 post-backup writes -> registrations now 26645
+pg_restore completed in 1.279s
+Table count & MD5 match: 9/9 (all_match=True)
+TC-DR-05 post-backup data loss: 5 rows (expected 5)
