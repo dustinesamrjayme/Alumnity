@@ -10,16 +10,18 @@
       <div class="form-grid">
         <div class="field">
           <label for="first_name">First name</label>
-          <input id="first_name" formControlName="first_name" autocomplete="given-name" />
+          <input id="first_name" formControlName="first_name" autocomplete="given-name"
+                 [attr.maxlength]="nameMax" (input)="onNameInput($event, 'first_name')" />
           @if (submitted() && form.controls.first_name.invalid) {
-            <div class="err">First name is required.</div>
+            <div class="err">Letters and spaces only, up to {{ nameMax }} characters.</div>
           }
         </div>
         <div class="field">
           <label for="last_name">Last name</label>
-          <input id="last_name" formControlName="last_name" autocomplete="family-name" />
+          <input id="last_name" formControlName="last_name" autocomplete="family-name"
+                 [attr.maxlength]="nameMax" (input)="onNameInput($event, 'last_name')" />
           @if (submitted() && form.controls.last_name.invalid) {
-            <div class="err">Last name is required.</div>
+            <div class="err">Letters and spaces only, up to {{ nameMax }} characters.</div>
           }
         </div>
         <div class="field span2">
@@ -29,17 +31,17 @@
             <div class="err">Enter a valid email address.</div>
           }
         </div>
-               <div class="field span2">
+        <div class="field span2">
           <label for="password">Password</label>
           <div class="password-wrapper">
-            <input id="password" 
-                   [type]="showPassword() ? 'text' : 'password'" 
+            <input id="password"
+                   [type]="showPassword() ? 'text' : 'password'"
                    formControlName="password"
-                   autocomplete="new-password" 
+                   autocomplete="new-password"
                    placeholder="At least 8 characters" />
-            <ion-icon [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'" 
-                      (click)="showPassword.set(!showPassword())" 
-                      role="button" 
+            <ion-icon [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'"
+                      (click)="showPassword.set(!showPassword())"
+                      role="button"
                       aria-label="Toggle password visibility">
             </ion-icon>
           </div>
@@ -51,11 +53,10 @@
         <div class="field span2">
           <label for="confirm_password">Confirm password</label>
           <div class="password-wrapper">
-            <input id="confirm_password" 
-                   [type]="showPassword() ? 'text' : 'password'" 
+            <input id="confirm_password"
+                   [type]="showPassword() ? 'text' : 'password'"
                    formControlName="confirm_password"
                    autocomplete="new-password" />
-      
           </div>
           @if (submitted() && form.hasError('mismatch')) {
             <div class="err">Passwords don't match.</div>
@@ -63,15 +64,17 @@
         </div>
         <div class="field span2">
           <label for="phone">Phone</label>
-          <input id="phone" formControlName="phone" autocomplete="tel" placeholder="09XX XXX XXXX" />
+          <input id="phone" type="tel" inputmode="numeric" formControlName="phone"
+                 autocomplete="tel" placeholder="09XXXXXXXXX"
+                 [attr.maxlength]="phoneMax" (input)="onPhoneInput($event)" />
           @if (submitted() && form.controls.phone.invalid) {
-            <div class="err">Phone is required.</div>
+            <div class="err">Numbers only, up to {{ phoneMax }} digits.</div>
           }
         </div>
         <div class="field">
           <label for="department">Department</label>
           <select id="department" formControlName="department" (change)="onDepartmentChange()">
-          @for (d of departments; track d) { <option [value]="d">{{ d }}</option> }
+            @for (d of departments; track d) { <option [value]="d">{{ d }}</option> }
           </select>
         </div>
         <div class="field">
@@ -80,7 +83,7 @@
             @for (p of programs; track p) { <option [value]="p">{{ p }}</option> }
           </select>
         </div>
-               <div class="field span2">
+        <div class="field span2">
           <label for="batch">Graduation year</label>
           <select id="batch" formControlName="batch">
             @for (y of years; track y) {
