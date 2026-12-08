@@ -16,24 +16,56 @@
     </div>
 
     <form class="form" [formGroup]="form" (ngSubmit)="save()">
-      <div class="field"><label for="first_name">First name</label><input id="first_name" formControlName="first_name" /></div>
-      <div class="field"><label for="last_name">Last name</label><input id="last_name" formControlName="last_name" /></div>
+      <div class="field">
+        <label for="first_name">First name</label>
+        <input id="first_name" formControlName="first_name"
+               [attr.maxlength]="nameMax" autocomplete="given-name"
+               (input)="onNameInput($event, 'first_name')" />
+        @if (form.controls.first_name.touched && form.controls.first_name.invalid) {
+          <div class="err">Letters and spaces only, up to {{ nameMax }} characters.</div>
+        }
+      </div>
 
-      <div class="field"><label for="email">Email</label><input id="email" type="email" formControlName="email" /></div>
-      <div class="field"><label for="phone">Phone</label><input id="phone" formControlName="phone" /></div>
+      <div class="field">
+        <label for="last_name">Last name</label>
+        <input id="last_name" formControlName="last_name"
+               [attr.maxlength]="nameMax" autocomplete="family-name"
+               (input)="onNameInput($event, 'last_name')" />
+        @if (form.controls.last_name.touched && form.controls.last_name.invalid) {
+          <div class="err">Letters and spaces only, up to {{ nameMax }} characters.</div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" inputmode="numeric" formControlName="phone"
+               [attr.maxlength]="phoneMax" autocomplete="tel"
+               (input)="onPhoneInput($event)" />
+        @if (form.controls.phone.touched && form.controls.phone.invalid) {
+          <div class="err">Numbers only, up to {{ phoneMax }} digits.</div>
+        }
+      </div>
+
       <div class="field">
         <label for="department">Department</label>
-        <select id="department" formControlName="department">
+        <select id="department" formControlName="department" (change)="onDepartmentChange()">
           @for (d of departments; track d) { <option [value]="d">{{ d }}</option> }
         </select>
       </div>
+
       <div class="field">
         <label for="program">Program</label>
         <select id="program" formControlName="program">
           @for (p of programs; track p) { <option [value]="p">{{ p }}</option> }
         </select>
       </div>
-            <div class="field">
+
+      <div class="field">
         <label for="batch">Graduation year</label>
         <select id="batch" formControlName="batch">
           @for (y of years; track y) {
@@ -41,6 +73,7 @@
           }
         </select>
       </div>
+
       <button type="submit" class="btn primary full" [disabled]="busy()">
         {{ busy() ? 'Saving…' : 'Save changes' }}
       </button>
